@@ -1,0 +1,7 @@
+&6Welcome, {PLAYER}&6!
+&6Type &c/help&6 for a list of commands
+&6Type &c/sell hand&6 to sell diamonds in your hand for $100
+&6Type &c/ah&6 to get to auction house and &c/ah sell&6 to list an item
+&6Type &c/balance&6 to see money and &c/baltop&6 to get leaderboards
+&6To set a shop, punch a empty chest with the item to sell
+&6Type &c/trade player&6 and &c/trade accept player&6 to trade

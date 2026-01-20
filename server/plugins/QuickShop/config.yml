@@ -1,0 +1,306 @@
+#Default config: https://github.com/KaiKikuchi/QuickShop/blob/master/src/main/resources/config.yml
+
+#Tax amount (decimal) - Eg, P1 buys $50 worth of stuff from P2.  Therefore, P1 loses $50, P2 gains $(1-0.05)*50, and tax-account gains $(0.05)*50.
+tax: 0.00
+
+#The fake player who money from taxing people goes to
+tax-account: tax
+
+#Whether or not to show taxes paid when selling to a shop
+show-tax: false
+
+#Should we log transactions/creations to Bukkit\Plugins\QuickShop\qs.log?
+log-actions: true
+
+#For item-item based economies that don't use virtual coins.
+whole-number-prices-only: false
+
+#Force bukkit chat handler (https://github.com/KaiKikuchi/QuickShop/issues/10)
+force-bukkit-chat-handler: false
+
+database:
+    mysql: false
+    host: localhost
+    port: 3306
+    database: quickshop
+    user: root
+    password: passwd
+    
+#Limits the number of shops a person can create and own at a single time.
+limits:
+    #Disable these if you're not using them! If this is false, the rest of this section is ignored
+    use: false
+    
+    #The default number of shops players can make
+    default: 10
+    
+    #Players with these permissions can create these amounts of shops.
+    ranks:
+        #Anyone with 'quickshop.vip' permissions, can create 20 shops instead of 10.
+        quickshop.vip: 20 #Players with quickshop.vip can make 20 shops.
+
+#A list of block (materials) which can be used to create shops.
+#By default, chests are added to this list.
+#This will only work for blocks which implement InventoryHolder
+#in other words, no enderchest shops, no shops on dirt blocks, etc.
+#May cause unexpected behaviour with some blocks... Eg don't make a 
+#shop on a hopper (It sucks the display item in) and furnace shops
+#allow players to put whatever item they want in all 3 slots and
+#dispenser shops aren't protected from redstone... Etc.
+shop-blocks:
+    - CHEST
+    - TRAPPED_CHEST
+
+shop:
+    #Cost to make a stall
+    cost: 0
+    #Should we refund when their shops are deleted/removed/broken?
+    refund: false
+
+    #Is there a fee for changing prices on a shop (Help deter endless undercutting)
+    price-change-requires-fee: false
+    #If price changes require a fee, how much is the fee
+    fee-for-price-change: 50
+
+    #Should we try and lock their shops from other players, so people can't steal from them?
+    lock: true
+    
+    #Should we require players be sneaking to create and use shops?
+    sneak-to-create: false
+    sneak-to-trade: false
+    
+    #Should we automatically create the sign for the chest?
+    auto-sign: true
+    
+    #If a player owns an unlimited shop, should they receive the cash from it or not?
+    #If you buy from YOUR unlimited shop, you will NEVER be charged $$, regardless of this setting
+    pay-unlimited-shop-owners: false
+    
+    #Should we place display items on the chests? This may cause duped items, especially for modded servers.
+    display-items: true
+    
+    #The plugin will check if the display item is in a valid position every the specified amount of ticks. 0 to disable.
+    display-items-check-ticks: 0
+    
+    #When someone uses /qs find <item>, how far should we search in blocks?
+    #This command lets users shop quickly without wasting time searching
+    #Settings > 100 WILL cause lag. Don't do it, or don't cry when your server lags.
+    find-distance: 45
+
+#List of items to disallow selling of.  Anyone with quickshop.bypass.<itemID> can bypass it    
+blacklist:
+- 7 #Bedrock
+    
+    
+#List of items with restricted prices. Format: <ItemID>;<MinPrice>;<MaxPrice>
+price-restriction:
+- Bedrock;100;200
+
+#Custom name for items. Format: <ItemID[*DataValue]>;<CustomSignName>;<CustomFullName>
+# Vanilla Material list (ItemIDs): https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html
+custom-items-name:
+  # --- Stone Variants ---
+  - STONE*1;Granite;Granite
+  - STONE*2;Polished Granite;Polished Granite
+  - STONE*3;Diorite;Diorite
+  - STONE*4;Polished Diorite;Polished Diorite
+  - STONE*5;Andesite;Andesite
+  - STONE*6;Polished Andesite;Polished Andesite
+
+  # --- Dirt Variants ---
+  - DIRT*1;Coarse Dirt;Coarse Dirt
+  - DIRT*2;Podzol;Podzol
+
+  # --- Wood Planks ---
+  - WOOD*1;Spruce Planks;Spruce Wood Planks
+  - WOOD*2;Birch Planks;Birch Wood Planks
+  - WOOD*3;Jungle Planks;Jungle Wood Planks
+  - WOOD*4;Acacia Planks;Acacia Wood Planks
+  - WOOD*5;Dark Oak Planks;Dark Oak Wood Planks
+
+  # --- Logs (Set 1) ---
+  - LOG*1;Spruce Log;Spruce Log
+  - LOG*2;Birch Log;Birch Log
+  - LOG*3;Jungle Log;Jungle Log
+
+  # --- Logs (Set 2) ---
+  - LOG_2*0;Acacia Log;Acacia Log
+  - LOG_2*1;Dark Oak Log;Dark Oak Log
+
+  # --- Saplings ---
+  - SAPLING*1;Spruce Sapling;Spruce Sapling
+  - SAPLING*2;Birch Sapling;Birch Sapling
+  - SAPLING*3;Jungle Sapling;Jungle Sapling
+  - SAPLING*4;Acacia Sapling;Acacia Sapling
+  - SAPLING*5;Dark Oak Sapling;Dark Oak Sapling
+
+  # --- Sand ---
+  - SAND*1;Red Sand;Red Sand
+
+  # --- Sandstone ---
+  - SANDSTONE*1;Chiseled Sandstone;Chiseled Sandstone
+  - SANDSTONE*2;Smooth Sandstone;Smooth Sandstone
+  - RED_SANDSTONE*1;Chiseled Red Sand;Chiseled Red Sandstone
+  - RED_SANDSTONE*2;Smooth Red Sand;Smooth Red Sandstone
+
+  # --- Wool ---
+  - WOOL*0;White Wool;White Wool
+  - WOOL*1;Orange Wool;Orange Wool
+  - WOOL*2;Magenta Wool;Magenta Wool
+  - WOOL*3;Light Blue Wool;Light Blue Wool
+  - WOOL*4;Yellow Wool;Yellow Wool
+  - WOOL*5;Lime Wool;Lime Wool
+  - WOOL*6;Pink Wool;Pink Wool
+  - WOOL*7;Gray Wool;Gray Wool
+  - WOOL*8;Light Gray Wool;Light Gray Wool
+  - WOOL*9;Cyan Wool;Cyan Wool
+  - WOOL*10;Purple Wool;Purple Wool
+  - WOOL*11;Blue Wool;Blue Wool
+  - WOOL*12;Brown Wool;Brown Wool
+  - WOOL*13;Green Wool;Green Wool
+  - WOOL*14;Red Wool;Red Wool
+  - WOOL*15;Black Wool;Black Wool
+
+  # --- Stained Glass ---
+  - STAINED_GLASS*0;White Glass;White Stained Glass
+  - STAINED_GLASS*1;Orange Glass;Orange Stained Glass
+  - STAINED_GLASS*2;Magenta Glass;Magenta Stained Glass
+  - STAINED_GLASS*3;Light Blue Glass;Light Blue Stained Glass
+  - STAINED_GLASS*4;Yellow Glass;Yellow Stained Glass
+  - STAINED_GLASS*5;Lime Glass;Lime Stained Glass
+  - STAINED_GLASS*6;Pink Glass;Pink Stained Glass
+  - STAINED_GLASS*7;Gray Glass;Gray Stained Glass
+  - STAINED_GLASS*8;Light Gray Glass;Light Gray Stained Glass
+  - STAINED_GLASS*9;Cyan Glass;Cyan Stained Glass
+  - STAINED_GLASS*10;Purple Glass;Purple Stained Glass
+  - STAINED_GLASS*11;Blue Glass;Blue Stained Glass
+  - STAINED_GLASS*12;Brown Glass;Brown Stained Glass
+  - STAINED_GLASS*13;Green Glass;Green Stained Glass
+  - STAINED_GLASS*14;Red Glass;Red Stained Glass
+  - STAINED_GLASS*15;Black Glass;Black Stained Glass
+
+  # --- Concrete (1.12 Only) ---
+  - CONCRETE*0;White Concrete;White Concrete
+  - CONCRETE*1;Orange Concrete;Orange Concrete
+  - CONCRETE*2;Magenta Concrete;Magenta Concrete
+  - CONCRETE*3;Light Blue Conc;Light Blue Concrete
+  - CONCRETE*4;Yellow Concrete;Yellow Concrete
+  - CONCRETE*5;Lime Concrete;Lime Concrete
+  - CONCRETE*6;Pink Concrete;Pink Concrete
+  - CONCRETE*7;Gray Concrete;Gray Concrete
+  - CONCRETE*8;Light Gray Conc;Light Gray Concrete
+  - CONCRETE*9;Cyan Concrete;Cyan Concrete
+  - CONCRETE*10;Purple Concrete;Purple Concrete
+  - CONCRETE*11;Blue Concrete;Blue Concrete
+  - CONCRETE*12;Brown Concrete;Brown Concrete
+  - CONCRETE*13;Green Concrete;Green Concrete
+  - CONCRETE*14;Red Concrete;Red Concrete
+  - CONCRETE*15;Black Concrete;Black Concrete
+
+  # --- Concrete Powder ---
+  - CONCRETE_POWDER*0;White Powder;White Concrete Powder
+  - CONCRETE_POWDER*1;Orange Powder;Orange Concrete Powder
+  - CONCRETE_POWDER*2;Magenta Powder;Magenta Concrete Powder
+  - CONCRETE_POWDER*3;Light Blue Pdr;Light Blue Concrete Powder
+  - CONCRETE_POWDER*4;Yellow Powder;Yellow Concrete Powder
+  - CONCRETE_POWDER*5;Lime Powder;Lime Concrete Powder
+  - CONCRETE_POWDER*6;Pink Powder;Pink Concrete Powder
+  - CONCRETE_POWDER*7;Gray Powder;Gray Concrete Powder
+  - CONCRETE_POWDER*8;Light Gray Pdr;Light Gray Concrete Powder
+  - CONCRETE_POWDER*9;Cyan Powder;Cyan Concrete Powder
+  - CONCRETE_POWDER*10;Purple Powder;Purple Concrete Powder
+  - CONCRETE_POWDER*11;Blue Powder;Blue Concrete Powder
+  - CONCRETE_POWDER*12;Brown Powder;Brown Concrete Powder
+  - CONCRETE_POWDER*13;Green Powder;Green Concrete Powder
+  - CONCRETE_POWDER*14;Red Powder;Red Concrete Powder
+  - CONCRETE_POWDER*15;Black Powder;Black Concrete Powder
+
+  # --- Terracotta (Stained Clay) ---
+  - STAINED_CLAY*0;White Terracotta;White Terracotta
+  - STAINED_CLAY*1;Orange Terracotta;Orange Terracotta
+  - STAINED_CLAY*2;Magenta Terracotta;Magenta Terracotta
+  - STAINED_CLAY*3;Light Blue Terra;Light Blue Terracotta
+  - STAINED_CLAY*4;Yellow Terracotta;Yellow Terracotta
+  - STAINED_CLAY*5;Lime Terracotta;Lime Terracotta
+  - STAINED_CLAY*6;Pink Terracotta;Pink Terracotta
+  - STAINED_CLAY*7;Gray Terracotta;Gray Terracotta
+  - STAINED_CLAY*8;Light Gray Terra;Light Gray Terracotta
+  - STAINED_CLAY*9;Cyan Terracotta;Cyan Terracotta
+  - STAINED_CLAY*10;Purple Terracotta;Purple Terracotta
+  - STAINED_CLAY*11;Blue Terracotta;Blue Terracotta
+  - STAINED_CLAY*12;Brown Terracotta;Brown Terracotta
+  - STAINED_CLAY*13;Green Terracotta;Green Terracotta
+  - STAINED_CLAY*14;Red Terracotta;Red Terracotta
+  - STAINED_CLAY*15;Black Terracotta;Black Terracotta
+
+  # --- Dyes (Warning: IDs are weird!) ---
+  - INK_SACK*0;Ink Sac;Ink Sac
+  - INK_SACK*1;Rose Red;Rose Red
+  - INK_SACK*2;Cactus Green;Cactus Green
+  - INK_SACK*3;Cocoa Beans;Cocoa Beans
+  - INK_SACK*4;Lapis Lazuli;Lapis Lazuli
+  - INK_SACK*5;Purple Dye;Purple Dye
+  - INK_SACK*6;Cyan Dye;Cyan Dye
+  - INK_SACK*7;Light Gray Dye;Light Gray Dye
+  - INK_SACK*8;Gray Dye;Gray Dye
+  - INK_SACK*9;Pink Dye;Pink Dye
+  - INK_SACK*10;Lime Dye;Lime Dye
+  - INK_SACK*11;Dandelion Ylw;Dandelion Yellow
+  - INK_SACK*12;Light Blue Dye;Light Blue Dye
+  - INK_SACK*13;Magenta Dye;Magenta Dye
+  - INK_SACK*14;Orange Dye;Orange Dye
+  - INK_SACK*15;Bone Meal;Bone Meal
+
+  # --- Flowers ---
+  - RED_ROSE*0;Poppy;Poppy
+  - RED_ROSE*1;Blue Orchid;Blue Orchid
+  - RED_ROSE*2;Allium;Allium
+  - RED_ROSE*3;Azure Bluet;Azure Bluet
+  - RED_ROSE*4;Red Tulip;Red Tulip
+  - RED_ROSE*5;Orange Tulip;Orange Tulip
+  - RED_ROSE*6;White Tulip;White Tulip
+  - RED_ROSE*7;Pink Tulip;Pink Tulip
+  - RED_ROSE*8;Oxeye Daisy;Oxeye Daisy
+
+  # --- Skulls ---
+  - SKULL_ITEM*0;Skeleton Skull;Skeleton Skull
+  - SKULL_ITEM*1;Wither Skull;Wither Skeleton Skull
+  - SKULL_ITEM*2;Zombie Head;Zombie Head
+  - SKULL_ITEM*3;Steve Head;Player Head
+  - SKULL_ITEM*4;Creeper Head;Creeper Head
+  - SKULL_ITEM*5;Dragon Head;Dragon Head
+
+  # --- Others ---
+  - COAL*1;Charcoal;Charcoal
+  - GOLDEN_APPLE*1;Notch Apple;Enchanted Golden Apple
+  - RAW_FISH*1;Salmon;Raw Salmon
+  - RAW_FISH*2;Clownfish;Clownfish
+  - RAW_FISH*3;Pufferfish;Pufferfish
+  - COOKED_FISH*1;Cooked Salmon;Cooked Salmon
+
+custom-potions-name:
+  sign:
+    format: "%variety%type"
+    variety:
+      normal: ""
+      splash: "Splash"
+      lingering: "Ling"
+  shopinfo:
+    format: "%variety %type"
+    variety:
+      normal: ""
+      splash: "Splash"
+      lingering: "Lingering"
+
+  #Custom names for potions types. Format: <PotionType>;<CustomSignName>;<CustomFullName>
+  # PotionType: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html
+  types:
+  - INVISIBILITY;Invis;Invisibility
+
+  #Custom names for potion effect type. Format: <PotionEffectType>;<CustomName>
+  # PotionEffect: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html
+  effects:
+  - FIRE_RESISTANCE;Fire resistance
+  - INVISIBILITY;Invisibility
+
+  

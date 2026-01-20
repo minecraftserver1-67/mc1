@@ -1,0 +1,43 @@
+{
+  "minecraft:recipes/building_blocks/oak_planks": {
+    "criteria": {
+      "has_log": "2026-01-20 04:32:46 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/quartz_stairs": {
+    "criteria": {
+      "has_quartz_block": "2026-01-20 04:29:30 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/quartz_slab": {
+    "criteria": {
+      "has_quartz_block": "2026-01-20 04:29:30 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/pillar_quartz_block": {
+    "criteria": {
+      "has_quartz_block": "2026-01-20 04:29:30 +0000"
+    },
+    "done": true
+  },
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "forest": "2026-01-20 04:25:22 +0000",
+      "swampland": "2026-01-20 04:48:59 +0000",
+      "forest_hills": "2026-01-20 04:24:16 +0000",
+      "plains": "2026-01-20 04:49:02 +0000",
+      "roofed_forest": "2026-01-20 04:24:52 +0000",
+      "river": "2026-01-20 04:36:14 +0000"
+    },
+    "done": false
+  },
+  "minecraft:recipes/building_blocks/chiseled_quartz_block": {
+    "criteria": {
+      "has_quartz_block": "2026-01-20 04:29:30 +0000"
+    },
+    "done": true
+  }
+}
